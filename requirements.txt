@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['brain_tumour']
+
+roboflow:
+  workspace: fizsystems
+  project: brain_tumour-bkdny
+  version: 1
+  license: Private
+  url: https://app.roboflow.com/fizsystems/brain_tumour-bkdny/1

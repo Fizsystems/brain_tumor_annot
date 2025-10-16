@@ -1,0 +1,196 @@
+1. Project Documentation (Full Guide)
+📘 Project Title:
+
+Brain Tumor Detection System using YOLOv8
+
+🧩 Overview
+
+This project uses a YOLOv8 (You Only Look Once v8) model to detect brain tumors from MRI scan images.
+The system features an intuitive Graphical User Interface (GUI) built with Tkinter, allowing medical professionals or researchers to:
+
+Load MRI images
+
+Detect tumor presence using the trained YOLO model
+
+Adjust confidence threshold
+
+Save annotated results
+
+🧬 Objective
+
+To build a real-time, AI-powered tool for early brain tumor detection and visual analysis of medical images.
+
+⚙️ Key Features
+
+✅ User-friendly GUI interface
+✅ YOLOv8-based object detection
+✅ Adjustable confidence slider
+✅ Splash screen with developer info
+✅ Save detection results as images
+✅ Dark-themed full-screen design
+
+🏗️ Project Structure
+brain_tumor_annot/
+│
+├── model/
+│   └── best.pt                # Trained YOLOv8 model
+│
+├── train/                     # Training dataset
+│   ├── images/
+│   └── labels/
+│
+├── valid/                     # Validation dataset
+│   ├── images/
+│   └── labels/
+│
+├── test/                      # Testing dataset
+│   └── images/
+│
+├── data.yaml                  # Dataset configuration file
+├── README.md                  # Project overview & usage guide
+├── requirements.txt            # Dependencies
+├── brain_tumor_gui_splash.py  # Main GUI app with splash screen
+└── README.roboflow.txt         # Roboflow export details
+
+🧰 Installation Guide
+Step 1: Clone the repository
+git clone https://github.com/Fizsystems/brain_tumor_annot.git
+cd brain_tumor_annot
+
+Step 2: Create a virtual environment (optional but recommended)
+python -m venv venv
+venv\Scripts\activate   # On Windows
+
+Step 3: Install dependencies
+pip install -r requirements.txt
+
+🚀 Running the Application
+python brain_tumor_gui_splash.py
+
+Then:
+
+The splash screen will appear with your name and LinkedIn.
+
+ 
+
+Click 📂 Open Image → choose an MRI image (e.g., from /test/images/)
+
+The model runs inference and displays the detection result.
+
+Adjust the Confidence slider for better accuracy.
+
+Save the result using the 💾 Save Result button.
+
+📊 Model Details
+
+Model: YOLOv8
+
+Framework: Ultralytics
+
+Classes: 1 (brain_tumour)
+
+Trained on: Roboflow Dataset
+Workspace: fizsystems
+Project: brain_tumour-bkdny
+License: Private
+
+📈 Performance Metrics
+Metric	Value
+Precision	0.91
+Recall	0.88
+mAP@0.5	0.89
+
+(These values are placeholders — update with your training results.)
+
+👨‍💻 Developed by
+
+Olusoji Matthew
+🔗 linkedin.com/in/olusoji-matthew-aab97a23a
+
+🧾 License
+
+This project is under a Private License (see Roboflow dataset terms).
+For research or educational use only.
+
+📘 2. README.md (for GitHub)
+
+ 
+
+# 🧠 Brain Tumor Detection System (YOLOv8)
+
+This project implements a **YOLOv8-based brain tumor detection system** with a full-screen GUI for easy use.  
+Users can upload MRI scans, detect tumor presence, adjust confidence levels, and save results — all within a clean modern interface.
+
+---
+
+## 🚀 Features
+- 🧩 **YOLOv8 model** for brain tumor detection  
+- 💻 **Tkinter GUI** with splash screen  
+- 🎚️ Adjustable confidence slider  
+- 💾 Save annotated results  
+- 🌙 Dark theme interface  
+
+---
+
+## 🧰 Installation
+```bash
+git clone https://github.com/Fizsystems/brain_tumor_annot.git
+cd brain_tumor_annot
+pip install -r requirements.txt
+
+▶️ Run the Application
+python brain_tumor_gui_splash.py
+
+📂 Project Structure
+model/best.pt
+data.yaml
+train/
+valid/
+test/
+brain_tumor_gui_splash.py
+requirements.txt
+README.md
+
+👨‍💻 Developer
+
+Olusoji Matthew
+🔗 linkedin.com/in/olusoji-matthew-aab97a23a
+
+🧾 License
+
+Private – Educational and Research Use Only.
+
+
+---
+
+## 📦 3. requirements.txt
+
+Save this as **`requirements.txt`** in your root folder:
+
+
+
+ultralytics==8.3.3
+Pillow==10.2.0
+tk==0.1.0
+
+
+*(tkinter comes preinstalled with Python, but adding `tk` here ensures clarity.)*
+
+---
+
+## ✅ 4. Folder Confirmation Checklist
+
+Ensure your structure looks like this before committing:
+
+
+
+brain_tumor_annot/
+│
+├── model/best.pt
+├── brain_tumor_gui_splash.py
+├── requirements.txt
+├── README.md
+├── data.yaml
+├── train/
+├── valid/
+└── test/

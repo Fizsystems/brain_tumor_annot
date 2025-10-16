@@ -1,13 +1,125 @@
-train: ../train/images
-val: ../valid/images
-test: ../test/images
+import tkinter as tk
+from tkinter import filedialog, messagebox
+from PIL import Image, ImageTk
+from ultralytics import YOLO
+import time
+import threading
+import os
 
-nc: 1
-names: ['brain_tumour']
+# Load the trained model automatically
+MODEL_PATH = "model/best.pt"
+if not os.path.exists(MODEL_PATH):
+    messagebox.showerror("Error", f"Model not found at {MODEL_PATH}")
+model = YOLO(MODEL_PATH)
 
-roboflow:
-  workspace: fizsystems
-  project: brain_tumour-bkdny
-  version: 1
-  license: Private
-  url: https://app.roboflow.com/fizsystems/brain_tumour-bkdny/1
+# Splash Screen
+class SplashScreen:
+    def __init__(self, root):
+        self.root = root
+        self.root.overrideredirect(True)
+        self.root.geometry("500x300+400+200")
+        self.root.configure(bg="#4caf50")
+
+        self.label = tk.Label(root, text="Brain Tumor Detection", font=("Arial", 24), bg="#4caf50", fg="white")
+        self.label.pack(expand=True)
+
+        self.progress = tk.DoubleVar()
+        self.progress_bar = tk.ttk.Progressbar(root, maximum=100, variable=self.progress)
+        self.progress_bar.pack(fill="x", padx=50, pady=20)
+
+        self.percent_label = tk.Label(root, text="0%", font=("Arial", 12), bg="#4caf50", fg="white")
+        self.percent_label.pack()
+
+    def update_progress(self):
+        for i in range(101):
+            self.progress.set(i)
+            self.percent_label.config(text=f"{i}%")
+            self.root.update()
+            time.sleep(0.02)
+        self.root.destroy()
+
+# Main GUI
+class BrainTumorGUI:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Brain Tumor Detection")
+        self.root.geometry("800x600")
+        self.root.configure(bg="#f0f0f0")
+
+        # Title
+        self.title_label = tk.Label(root, text="Brain Tumor Detection", font=("Arial", 24), bg="#f0f0f0")
+        self.title_label.pack(pady=10)
+
+        # Image display
+        self.image_label = tk.Label(root, bg="#dcdcdc")
+        self.image_label.pack(pady=10, padx=10, fill="both", expand=True)
+
+        # Buttons
+        self.button_frame = tk.Frame(root, bg="#f0f0f0")
+        self.button_frame.pack(pady=10)
+
+        self.load_button = tk.Button(self.button_frame, text="Load Image", command=self.load_image, width=15, bg="#4caf50", fg="white")
+        self.load_button.pack(side="left", padx=5)
+
+        self.detect_button = tk.Button(self.button_frame, text="Detect Tumor", command=self.detect_tumor, width=15, bg="#2196f3", fg="white")
+        self.detect_button.pack(side="left", padx=5)
+
+        self.save_button = tk.Button(self.button_frame, text="💾 Save Result", command=self.save_result, width=15, bg="#ff9800", fg="white")
+        self.save_button.pack(side="left", padx=5)
+
+        # Footer
+        self.footer_label = tk.Label(root, text="Designed by Olusoji Matthew", font=("Arial", 12), bg="#f0f0f0")
+        self.footer_label.pack(side="bottom", pady=5)
+
+        # Placeholder for loaded image
+        self.current_image_path = None
+        self.processed_image = None
+
+    def load_image(self):
+        path = filedialog.askopenfilename(filetypes=[("Image Files", "*.jpg *.png *.jpeg")])
+        if path:
+            self.current_image_path = path
+            img = Image.open(path)
+            img.thumbnail((700, 400))
+            self.tk_img = ImageTk.PhotoImage(img)
+            self.image_label.config(image=self.tk_img)
+            self.processed_image = None
+
+    def detect_tumor(self):
+        if not self.current_image_path:
+            messagebox.showwarning("Warning", "Please load an image first.")
+            return
+
+        results = model.predict(source=self.current_image_path)
+        output_path = "temp_detected.jpg"
+        results[0].plot(save=True, imgsz=640)
+        results[0].save(output_path)
+        self.processed_image = output_path
+
+        img = Image.open(self.processed_image)
+        img.thumbnail((700, 400))
+        self.tk_img = ImageTk.PhotoImage(img)
+        self.image_label.config(image=self.tk_img)
+
+    def save_result(self):
+        if not self.processed_image:
+            messagebox.showwarning("Warning", "No detection result to save.")
+            return
+        save_path = filedialog.asksaveasfilename(defaultextension=".jpg",
+                                                 filetypes=[("JPEG", "*.jpg"), ("PNG", "*.png")])
+        if save_path:
+            Image.open(self.processed_image).save(save_path)
+            messagebox.showinfo("Saved", f"Result saved to {save_path}")
+
+
+if __name__ == "__main__":
+    # Splash screen
+    splash_root = tk.Tk()
+    splash = SplashScreen(splash_root)
+    threading.Thread(target=splash.update_progress).start()
+    splash_root.mainloop()
+
+    # Main GUI
+    root = tk.Tk()
+    app = BrainTumorGUI(root)
+    root.mainloop()
